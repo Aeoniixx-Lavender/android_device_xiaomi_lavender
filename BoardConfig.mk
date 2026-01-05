@@ -39,7 +39,9 @@ TARGET_KERNEL_CONFIG += vendor/xiaomi/lavender.config
  
 # Manifest
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/manifest.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/framework_compatibility_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    $(DEVICE_PATH)/framework_compatibility_matrix.xml \
+    vendor/yaap/config/device_framework_matrix.xml
 
 # Partitions
 BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 3758096384
