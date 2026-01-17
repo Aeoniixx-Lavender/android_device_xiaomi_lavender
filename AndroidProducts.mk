@@ -23,9 +23,9 @@
 
 # Inherit Redmi Note 7 device config
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/yaap_lavender.mk
+    $(LOCAL_DIR)/voltage_lavender.mk
 
 COMMON_LUNCH_CHOICES := \
-    yaap_lavender-user \
-    yaap_lavender-userdebug \
-    yaap_lavender-eng
+    voltage_lavender-user \
+    voltage_lavender-userdebug \
+    voltage_lavender-eng

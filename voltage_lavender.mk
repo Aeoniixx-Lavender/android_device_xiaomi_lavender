@@ -25,10 +25,13 @@
 $(call inherit-product, device/xiaomi/lavender/device.mk)
 
 # Inherit from our custom product configuration
-$(call inherit-product, vendor/yaap/config/common_full_phone.mk)
-TARGET_BUILD_GAPPS := true
-TARGET_ENABLE_BLUR := true
-TARGET_PROVIDES_POWERHAL := true
+$(call inherit-product, vendor/voltage/config/common_full_phone.mk)
+EXTRA_UDFPS_ANIMATIONS := false
+TARGET_BOOT_ANIMATION_RES := 1080
+TARGET_ENABLE_BLUR := false
+TARGET_FACE_UNLOCK_SUPPORTED := false
+TORCH_STR_SUPPORTED := false
+VOLTAGE_BUILD_TYPE := UNOFFICIAL
 
 # Build Description
 PRODUCT_BUILD_PROP_OVERRIDES += \
@@ -37,7 +40,7 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=lavender
 
 # Device identifier
-PRODUCT_NAME := yaap_lavender
+PRODUCT_NAME := voltage_lavender
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_PLATFORM := SDM660
 PRODUCT_DEVICE := lavender
