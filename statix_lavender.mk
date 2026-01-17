@@ -25,9 +25,12 @@
 $(call inherit-product, device/xiaomi/lavender/device.mk)
 
 # Inherit from our custom product configuration
-$(call inherit-product, vendor/yaap/config/common_full_phone.mk)
-TARGET_BUILD_GAPPS := true
-TARGET_ENABLE_BLUR := true
+$(call inherit-product, vendor/statix/config/common.mk)
+$(call inherit-product, vendor/statix/config/gsm.mk)
+ENABLE_GAMETOOLS := true
+TARGET_DOES_NOT_USE_GAPPS := true
+TARGET_USES_BLUR := false
+DISABLE_COLUMBUS := true
 TARGET_PROVIDES_POWERHAL := true
 
 # Build Description
@@ -37,7 +40,7 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=lavender
 
 # Device identifier
-PRODUCT_NAME := yaap_lavender
+PRODUCT_NAME := statix_lavender
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_PLATFORM := SDM660
 PRODUCT_DEVICE := lavender

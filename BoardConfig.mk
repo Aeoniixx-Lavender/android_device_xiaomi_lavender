@@ -35,13 +35,18 @@ TARGET_TAP_TO_WAKE_NODE := "/sys/touchpanel/double_tap"
 TARGET_SCREEN_DENSITY := 420
 
 # Kernel
-TARGET_KERNEL_CONFIG += vendor/xiaomi/lavender.config
- 
+#TARGET_KERNEL_CONFIG += vendor/xiaomi/lavender.config
+
+# Kernel (Prebuilt)
+TARGET_FORCE_PREBUILT_KERNEL := true
+TARGET_KERNEL_ARCH := arm64
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)-kernel/Image.gz-dtb
+TARGET_KERNEL_SOURCE := $(DEVICE_PATH)-kernel/kernel-headers
+
 # Manifest
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/manifest.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
-    $(DEVICE_PATH)/framework_compatibility_matrix.xml \
-    vendor/yaap/config/device_framework_matrix.xml
+    $(DEVICE_PATH)/framework_compatibility_matrix.xml
 
 # Partitions
 BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 3758096384

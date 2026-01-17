@@ -17,9 +17,7 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
-	 $(DEVICE_PATH)/overlay \
-	 $(DEVICE_PATH)/overlay-lineage \
-         $(DEVICE_PATH)/overlay-yaap
+	 $(DEVICE_PATH)/overlay
 
 # PRODUCT_SHIPPING_API_LEVEL indicates the first api level, device has been commercially launched on.
 PRODUCT_SHIPPING_API_LEVEL := 28
@@ -67,6 +65,12 @@ PRODUCT_COPY_FILES += \
 # Properties 
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/properties/product.prop
 
+# Kernel (Prebuilt)
+TARGET_PREBUILT_KERNEL := device/xiaomi/lavender-kernel/Image.gz-dtb
+
+PRODUCT_COPY_FILES += \
+    $(TARGET_PREBUILT_KERNEL):kernel
+
 # Keylayout
 PRODUCT_COPY_FILES += \
 	$(DEVICE_PATH)/configs/keylayout/sdm660-snd-card_Button_Jack.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/sdm660-snd-card_Button_Jack.kl
@@ -86,8 +90,8 @@ PRODUCT_COPY_FILES += \
 	$(DEVICE_PATH)/configs/sensors/elliptic.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/elliptic.conf
 
 # Vibrator
-PRODUCT_PACKAGES += \
-    vendor.qti.hardware.vibrator.service
+#PRODUCT_PACKAGES += \
+#    vendor.qti.hardware.vibrator.service
 
 # Wifi
 PRODUCT_PACKAGES += \

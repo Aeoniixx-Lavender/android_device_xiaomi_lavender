@@ -23,9 +23,9 @@
 
 # Inherit Redmi Note 7 device config
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/yaap_lavender.mk
+    $(LOCAL_DIR)/statix_lavender.mk
 
 COMMON_LUNCH_CHOICES := \
-    yaap_lavender-user \
-    yaap_lavender-userdebug \
-    yaap_lavender-eng
+    statix_lavender-user \
+    statix_lavender-userdebug \
+    statix_lavender-eng
